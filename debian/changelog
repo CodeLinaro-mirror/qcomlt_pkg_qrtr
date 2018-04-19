@@ -1,3 +1,9 @@
+qrtr (0.0+1g539c83d-2) buster; urgency=medium
+
+  * debian: enable systemd packaging
+
+ -- Nicolas Dechesne <nicolas.dechesne@linaro.org>  Thu, 19 Apr 2018 08:59:31 +0200
+
 qrtr (0.0+1g539c83d-1) buster; urgency=medium
 
   [ Bjorn Andersson ]
