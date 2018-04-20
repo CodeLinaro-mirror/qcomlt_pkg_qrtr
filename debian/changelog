@@ -1,3 +1,15 @@
+qrtr (0.0+2g7d9a2e7-1) buster; urgency=medium
+
+  [ Bjorn Andersson ]
+  * cfg: Trigger kernel module autoloading
+  * ns: Allow qrtr-ns to configure node id
+  * ns: Add argument to stay in foreground
+
+  [ Nicolas Dechesne ]
+  * debian: qrtr.service: remove modprobe workaround
+
+ -- Nicolas Dechesne <nicolas.dechesne@linaro.org>  Fri, 20 Apr 2018 12:23:08 +0200
+
 qrtr (0.0+1g539c83d-2) buster; urgency=medium
 
   * debian: enable systemd packaging
