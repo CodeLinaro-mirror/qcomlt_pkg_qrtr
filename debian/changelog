@@ -1,3 +1,36 @@
+qrtr (0.3+1ga1694a1c938f-1) buster; urgency=medium
+
+  [ Eric Caruso ]
+  * qmi: remove unused include
+  * ns: alphabetize includes
+  * lookup: alphabetize includes
+  * cfg, lookup, ns: avoid using __progname
+  * cfg, ns: factor out qrtr_set_address function
+  * Unify logging into one function
+  * logging: add use_syslog to qlog_setup
+  * ns: add -s option for logging to syslog
+
+  [ Ben Chan ]
+  * lookup: fix service name for service type 17
+
+  [ Bjorn Andersson ]
+  * qrtr-lookup: Add description of service 52
+
+  [ Ben Chan ]
+  * libqrtr: add extern "C" guard in libqrtr.h
+  * qrtr-ns: initialize waiter_ticket struct in waiter_wait_timeout()
+
+  [ Arun Kumar Neelakantam ]
+  * libqrtr : Add support for signed one byte enum.
+
+  [ Ben Chan ]
+  * qmi: pass `const struct qrtr_packet' to qmi_decode_header()
+
+  [ Bjorn Andersson ]
+  * libqrtr: Correct "instance" composition
+
+ -- Nicolas Dechesne <nicolas.dechesne@linaro.org>  Tue, 07 Aug 2018 07:47:43 +0200
+
 qrtr (0.0+2g7d9a2e7-1) buster; urgency=medium
 
   [ Bjorn Andersson ]
