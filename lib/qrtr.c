@@ -10,11 +10,8 @@
 #include <poll.h>
 
 #include "libqrtr.h"
+#include "logging.h"
 #include "ns.h"
-
-#define LOGW(fmt, ...) do { fprintf(stderr, "W|qrtr: " fmt "\n", ##__VA_ARGS__); } while (0)
-#define LOGE(fmt, ...) do { fprintf(stderr, "E|qrtr: " fmt "\n", ##__VA_ARGS__); } while (0)
-#define LOGE_errno(fmt, ...) do { fprintf(stderr, "E|qrtr: " fmt ": %s\n", ##__VA_ARGS__, strerror(errno)); } while (0)
 
 static int qrtr_getname(int sock, struct sockaddr_qrtr *sq)
 {
@@ -23,7 +20,7 @@ static int qrtr_getname(int sock, struct sockaddr_qrtr *sq)
 
 	rc = getsockname(sock, (void *)sq, &sl);
 	if (rc) {
-		LOGE_errno("getsockname()");
+		PLOGE("getsockname()");
 		return -1;
 	}
 
@@ -41,7 +38,7 @@ int qrtr_open(int rport)
 
 	sock = socket(AF_QIPCRTR, SOCK_DGRAM, 0);
 	if (sock < 0) {
-		LOGE_errno("socket(AF_QIPCRTR)");
+		PLOGE("socket(AF_QIPCRTR)");
 		return -1;
 	}
 
@@ -50,7 +47,7 @@ int qrtr_open(int rport)
 
 	rc = setsockopt(sock, SOL_SOCKET, SO_RCVTIMEO, &tv, sizeof(tv));
 	if (rc) {
-		LOGE_errno("setsockopt(SO_RCVTIMEO)");
+		PLOGE("setsockopt(SO_RCVTIMEO)");
 		goto err;
 	}
 
@@ -63,7 +60,7 @@ int qrtr_open(int rport)
 
 		rc = bind(sock, (void *)&sq, sizeof(sq));
 		if (rc < 0) {
-			LOGE_errno("bind(%d)", rport);
+			PLOGE("bind(%d)", rport);
 			goto err;
 		}
 	}
@@ -90,7 +87,7 @@ int qrtr_sendto(int sock, uint32_t node, uint32_t port, const void *data, unsign
 
 	rc = sendto(sock, data, sz, 0, (void *)&sq, sizeof(sq));
 	if (rc < 0) {
-		LOGE_errno("sendto()");
+		PLOGE("sendto()");
 		return -1;
 	}
 
@@ -109,7 +106,7 @@ int qrtr_new_server(int sock, uint32_t service, uint16_t version, uint16_t insta
 
 	pkt.cmd = cpu_to_le32(QRTR_TYPE_NEW_SERVER);
 	pkt.server.service = cpu_to_le32(service);
-	pkt.server.instance = cpu_to_le32(instance << 16 | version);
+	pkt.server.instance = cpu_to_le32(instance << 8 | version);
 
 	return qrtr_sendto(sock, sq.sq_node, QRTR_PORT_CTRL, &pkt, sizeof(pkt));
 }
@@ -126,7 +123,7 @@ int qrtr_remove_server(int sock, uint32_t service, uint16_t version, uint16_t in
 
 	pkt.cmd = cpu_to_le32(QRTR_TYPE_DEL_SERVER);
 	pkt.server.service = cpu_to_le32(service);
-	pkt.server.instance = cpu_to_le32(instance << 16 | version);
+	pkt.server.instance = cpu_to_le32(instance << 8 | version);
 	pkt.server.node = cpu_to_le32(sq.sq_node);
 	pkt.server.port = cpu_to_le32(sq.sq_port);
 
@@ -155,7 +152,7 @@ int qrtr_new_lookup(int sock, uint32_t service, uint16_t version, uint16_t insta
 
 	pkt.cmd = cpu_to_le32(QRTR_TYPE_NEW_LOOKUP);
 	pkt.server.service = cpu_to_le32(service);
-	pkt.server.instance = cpu_to_le32(instance << 16 | version);
+	pkt.server.instance = cpu_to_le32(instance << 8 | version);
 
 	return qrtr_sendto(sock, sq.sq_node, QRTR_PORT_CTRL, &pkt, sizeof(pkt));
 }
@@ -172,7 +169,7 @@ int qrtr_remove_lookup(int sock, uint32_t service, uint16_t version, uint16_t in
 
 	pkt.cmd = cpu_to_le32(QRTR_TYPE_DEL_LOOKUP);
 	pkt.server.service = cpu_to_le32(service);
-	pkt.server.instance = cpu_to_le32(instance << 16 | version);
+	pkt.server.instance = cpu_to_le32(instance << 8 | version);
 	pkt.server.node = cpu_to_le32(sq.sq_node);
 	pkt.server.port = cpu_to_le32(sq.sq_port);
 
@@ -196,7 +193,7 @@ int qrtr_recv(int sock, void *buf, unsigned int bsz)
 
 	rc = recv(sock, buf, bsz, 0);
 	if (rc < 0)
-		LOGE_errno("recv()");
+		PLOGE("recv()");
 	return rc;
 }
 
@@ -209,7 +206,7 @@ int qrtr_recvfrom(int sock, void *buf, unsigned int bsz, uint32_t *node, uint32_
 	sl = sizeof(sq);
 	rc = recvfrom(sock, buf, bsz, 0, (void *)&sq, &sl);
 	if (rc < 0) {
-		LOGE_errno("recvfrom()");
+		PLOGE("recvfrom()");
 		return rc;
 	}
 	if (node)
@@ -242,8 +239,8 @@ int qrtr_decode(struct qrtr_packet *dest, void *buf, size_t len,
 			dest->node = le32_to_cpu(ctrl->server.node);
 			dest->port = le32_to_cpu(ctrl->server.port);
 			dest->service = le32_to_cpu(ctrl->server.service);
-			dest->version = le32_to_cpu(ctrl->server.instance) & 0xffff;
-			dest->instance = le32_to_cpu(ctrl->server.instance) >> 16;
+			dest->version = le32_to_cpu(ctrl->server.instance) & 0xff;
+			dest->instance = le32_to_cpu(ctrl->server.instance) >> 8;
 			break;
 		default:
 			dest->type = 0;
