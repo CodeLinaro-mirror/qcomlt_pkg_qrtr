@@ -1,3 +1,12 @@
+qrtr (0.4+cd6bedd5d00f21-1) buster; urgency=medium
+
+  * qrtr-ns.service: Add systemd service
+  * map: Fix removal of entries from the table
+  * logging: add min priority and other cleanup
+  * qrtr-lookup: print better information about DIAG service
+
+ -- Aníbal Limón <anibal.limon@linaro.org>  Thu, 01 Aug 2019 22:12:23 -0500
+
 qrtr (0.3+1ga1694a1c938f-1) buster; urgency=medium
 
   [ Eric Caruso ]
