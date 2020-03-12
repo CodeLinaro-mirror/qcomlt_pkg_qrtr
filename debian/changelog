@@ -1,3 +1,10 @@
+qrtr (0.5+7bd5cf30243775-1) sid; urgency=medium
+
+  * ns: Go dormant when exsting name server is found
+  * ANDROID: Add Android.bp makefile
+
+ -- Aníbal Limón <anibal.limon@linaro.org>  Wed, 11 Mar 2020 18:09:15 -0600
+
 qrtr (0.4+cd6bedd5d00f21-1) buster; urgency=medium
 
   * qrtr-ns.service: Add systemd service
