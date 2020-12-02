@@ -1,3 +1,18 @@
+qrtr (0.6-983b223423f3ec-1) unstable; urgency=medium
+
+  New upstream version,
+
+  Changes,
+
+  * 983b223 (origin/upstream, bjorn/master, upstream) lookup: Add TFTP to known services list
+  * cb1a647 qrtr-lookup: Add DPM service name
+  * 47e48a8 Android: Disable "treat warnings as errors".
+  * 33bf949 Clang: fix for arithmetic disallowed on void pointers
+  * fef484b libqrtr: Use size_t for offsets
+  * 2ed52a3 qrtr-ns.service: do not install as executable
+
+ -- Aníbal Limón <anibal.limon@linaro.org>  Wed, 02 Dec 2020 15:01:19 -0600
+
 qrtr (0.5+7bd5cf30243775-1) sid; urgency=medium
 
   * ns: Go dormant when exsting name server is found
