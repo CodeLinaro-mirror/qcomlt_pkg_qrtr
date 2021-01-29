@@ -7,7 +7,7 @@ qrtr (0.3-47-g9dc7a88) unstable; urgency=medium
 
    * 9dc7a88 libqrtr: Zero-initialize sockaddr_qrtr
 
- -- Aníbal Limón <anibal.limon@linaro.org>  Wed, 02 Dec 2020 15:01:19 -0600
+ -- Aníbal Limón <anibal.limon@linaro.org>  Fri, 29 Jan 2021 10:25:42 -0600
 
 qrtr (0.6-983b223423f3ec-1) unstable; urgency=medium
 
